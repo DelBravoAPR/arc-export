@@ -1,0 +1,10 @@
+# docker-compose.yml
+services:
+  arc-exporter:
+    build: .
+    volumes:
+      # Montamos el archivo de configuración de Arc (Lectura)
+      - ~/Library/Application Support/Arc/StorableSidebar.json:/app/StorableSidebar.json:ro
+      # Montamos la carpeta actual para recibir el output
+      - .:/app/output
+    command: -o output/arc_export.html
